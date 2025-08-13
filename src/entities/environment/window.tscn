@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://hejwndgb3hyp"]
+
+[ext_resource type="PackedScene" uid="uid://166iscrgw1mh" path="res://assets/models/window.glb" id="1_tig23"]
+[ext_resource type="Material" uid="uid://myu673s0300d" path="res://assets/materials/palette_7.tres" id="2_xo2tu"]
+[ext_resource type="Material" uid="uid://dspevktp4j7xc" path="res://assets/materials/glass.tres" id="3_xo2tu"]
+
+[node name="window" instance=ExtResource("1_tig23")]
+
+[node name="Window_Frame" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+surface_material_override/0 = ExtResource("2_xo2tu")
+
+[node name="Window" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+surface_material_override/0 = ExtResource("3_xo2tu")

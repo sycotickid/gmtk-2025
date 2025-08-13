@@ -1,0 +1,93 @@
+[gd_scene load_steps=11 format=4 uid="uid://wwn3wxlicgon"]
+
+[ext_resource type="Script" uid="uid://cr04pujmat8yu" path="res://src/entities/environment/doorway.gd" id="2_dxduc"]
+[ext_resource type="Material" uid="uid://dotynutbqy8ht" path="res://assets/materials/palette_6.tres" id="3_ddil0"]
+[ext_resource type="PackedScene" uid="uid://bih1vr4rl1wlc" path="res://src/entities/environment/doorway.tscn" id="4_gt8yy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a11mb"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_q0kit"]
+_surfaces = [{
+"aabb": AABB(-0.25, 0, -10, 0.5, 10, 20),
+"format": 34896613377,
+"index_count": 132,
+"index_data": PackedByteArray("CQAIABAACwAQAAgAEQALAAgACQARAAgACwASABAADAARAAkAEQATAAsAEwASAAsADAAOABEADgATABEADgANABMADgAMAA8ADgAPAA0ACQAPAAwADQAKABMADQAPAAoAEwAKABIACQAKAA8AEgAKAAUACQAFAAoAFAAQABIAFAAJABAAEgAFABUAFAASABUAFAAGAAkACQAGAAUAFQAHABQAFQAEAAcABQAEABUAFgAUAAcAFgAGABQAFwAHAAQAFwAWAAcABQAXAAQAAwAGABYAAgAXAAUAAAAFAAYAAAACAAUAAwAAAAYAAgABABcAAQAWABcAAAABAAIAAQADABYAAAADAAEA"),
+"lods": [0.00198239, PackedByteArray("AAABAAIAAAADAAEAAgABAAQAAAACAAUAAgAEAAUAAAAFAAYAAwAAAAYAAQADAAcAAwAGAAcAAQAHAAQABwAGAAgABAAHAAgACQAGAAUACAAGAAkABAAKAAUACQAFAAoACwAEAAgACwAKAAQADAAIAAkADQAKAAsADgALAAgADgANAAsADAAOAAgADQAPAAoACQAKAA8ADgAPAA0ACQAPAAwADgAMAA8A")],
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAG9jAAD//wAA//8AAP//AABvYwAAAAAAAP//AAD///////8AAP//Ip5vYwAAAAAinm9jAAAAAP////8AAAAA//8AAAAAAAAinpwwAAD//yKenDAAAP////8AAAAAAAAAAJwwAAD//wAAAAAAAAAAAAAAAAAA//8AAJwwAAAAAP//nDAAAAAAIp4AAAAA/////5wwAAD//yKeAAAAAAAA//9vYwAA/////29jAAAAACKe//8AAP//Ip7//wAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_hcvyk"]
+resource_name = "wall_doorway_offset_Cube_004"
+_surfaces = [{
+"aabb": AABB(-0.25, 0, -10, 0.5, 10, 20),
+"attribute_data": PackedByteArray("/4//p/+v/5//r/+n/4//n//P/5//7/+f/+//v//P/7//////kumKqv//iqqS6f///8//n/+//7f/v/+n/6//p/+v/5//z/+//6//v/+v/7f/z//f/7//9/+//+f/r//n/6//3//P////r////6//9/+P/7//r/+3/6//v/+P/7fJtIqq/3////9/iqrJtP//ybT//5LpiqqS6f//ybSKqv+v/5//z/9//8//n/+v/3//r//f/8//v//P/9//r/+//8//5/+//9//z//3/7////+//9//v/+//8//p/+//5//z/+3/7//v/+//5//v/9//8//p//v/6f/z/+3/+//tw=="),
+"format": 34896613399,
+"index_count": 132,
+"index_data": PackedByteArray("FgAUADAAFgAxABQAMgAWADAAFwAxABYAFwAYADEAMgAVABYAMwAVADIAMwAyABkAGgAVADMAGgAbABUANAAtAC4ANAA1AC0ALAA1ADQALAAvADUADgAMADYADgA3AAwAOAAOADYADwA3AA4ADwAQADcAOAANAA4AOQANADgAOQA4ABEAEgANADkAEgATAA0AOgApACoAOgA7ACkAKAA7ADoAKAArADsAAAABAAIAAAADAAEAPAAFAD0APAAEAAUAPQA+ADwAPQA/AD4ABwA+AD8ABwA/AAYACAAJAAoACAALAAkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA"),
+"lods": [0.00198239, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABwAEAAYACAAJAAoACAALAAkADAANAA4ADwAMAA4ADwAQAAwAEQANAAwAEgANABEAEgATAA0AFAAVABYAFwAUABYAFwAYABQAGQAVABQAGgAVABkAGgAbABUAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0A")],
+"material": SubResource("StandardMaterial3D_a11mb"),
+"primitive": 3,
+"uv_scale": Vector4(2, 2, 0, 0),
+"vertex_count": 64,
+"vertex_data": PackedByteArray("AAAAAG9j/7///wAA////v///AABvY/+/AAAAAP///7///////////wAA////////AAD//wAA////////AAD//wAAIp6cMFTV//8inm9jVNX//yKenDBU1QAAIp5vY1TV////////VNX//yKenDBU1f//Ip5vY1TV//8AAG9jVNX//wAA//9U1f////8AAFTV//8AAAAAVNX//wAAnDBU1QAA//8AAFTVAAAinm9jVNUAACKenDBU1QAAAACcMFTVAAAAAAAAVNUAAP////9U1QAAAAD//1TVAAAAAG9jVNUAAAAAAAD/v///AACcMP+///8AAAAA/78AAAAAnDD/vwAAAABvY/////8inm9j//8AACKeb2P/////AABvY///AAAinpww/7///wAAnDD/vwAAAACcMP+///8inpww/7///wAA////vwAA//////+//////////78AAAAA////vwAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP//AAD//5wwVNUAACKeAABU1QAA//9vY1TVAAAinv//VNUAACKeAAD/////Ip4AAP///////29jVNX//yKe//9U1f////+cMFTV//8ingAAVNX//yKe////vwAAIp7///+//////29j//8AAP//b2P///////+cMP//AAD//5ww//8AAP9/AAD/fwAA/38AAP9//3//v/9//7//f/+//3//v1RVVFVUVVRVVFVUVVRVVFWqKqoqqiqqKqoqqiqqKqoqqiqqKqoqqiqqKqoqqiqqKlTVVNVU1VTVVNVU1VTVVNVU1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f/8//7//P/+//z//v/8//7//f/9//3//f/9//3//f/9///////////////////////+//7//v/+//7//v/+//79U1VTVVNVU1VTVVNVU1VTV/7//v/+//7+qKqoqqiqqKqoqqiqqKqoq////////////f/+//3//v/9//7//f/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_q0kit")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g2e4m"]
+height = 3.0
+radius = 1.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2e4m"]
+size = Vector3(0.253052, 4.99704, 6.17041)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a3kd0"]
+size = Vector3(0.253052, 4.99704, 1.88904)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dxduc"]
+size = Vector3(0.253052, 1.92516, 1.96616)
+
+[node name="WallDoorwayOffset" type="StaticBody3D"]
+script = ExtResource("2_dxduc")
+
+[node name="Wall_Doorway" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("ArrayMesh_hcvyk")
+skeleton = NodePath("")
+surface_material_override/0 = ExtResource("3_ddil0")
+
+[node name="door_frame" parent="." instance=ExtResource("4_gt8yy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.11)
+
+[node name="DoorPlayer" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.11)
+volume_db = -10.0
+unit_size = 3.0
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.11)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CylinderShape3D_g2e4m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000427246, 2.49864, 1.94214)
+shape = SubResource("BoxShape3D_g2e4m")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000427246, 2.49864, -4.05231)
+shape = SubResource("BoxShape3D_a3kd0")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000427246, 4.03458, -2.11986)
+shape = SubResource("BoxShape3D_dxduc")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_body_exited"]
+
+[editable path="door_frame"]

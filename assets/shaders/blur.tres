@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bph57gpnrbfgb"]
+
+[ext_resource type="Shader" uid="uid://bx5j06l0u5jnu" path="res://assets/shaders/blur.gdshader" id="1_hnuar"]
+
+[resource]
+shader = ExtResource("1_hnuar")
+shader_parameter/blur_amount = 2.0
+shader_parameter/mix_amount = 0.15
+shader_parameter/color_over = Color(0, 0, 0, 1)

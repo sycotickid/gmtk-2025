@@ -1,0 +1,106 @@
+[gd_scene load_steps=7 format=3 uid="uid://bgl0ds80pqq2n"]
+
+[ext_resource type="Material" uid="uid://bph57gpnrbfgb" path="res://assets/shaders/blur.tres" id="1_r2n4j"]
+[ext_resource type="Script" uid="uid://xs7m36iugmda" path="res://src/ui/pause_screen.gd" id="1_wvhr6"]
+
+[sub_resource type="SystemFont" id="SystemFont_r2n4j"]
+font_names = PackedStringArray("Ebrima")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wvhr6"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_r2n4j"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_naylq"]
+events = [SubResource("InputEventKey_r2n4j")]
+
+[node name="PauseScreen" type="Control"]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wvhr6")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = ExtResource("1_r2n4j")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -117.5
+offset_right = 100.0
+offset_bottom = 117.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Resume" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_disabled_color = Color(0.501407, 0.501406, 0.501406, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.783523, 0.783523, 0.783523, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = SubResource("SystemFont_r2n4j")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wvhr6")
+shortcut = SubResource("Shortcut_naylq")
+text = "Resume"
+flat = true
+
+[node name="Options" type="Button" parent="MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_disabled_color = Color(0.501407, 0.501406, 0.501406, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.783523, 0.783523, 0.783523, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = SubResource("SystemFont_r2n4j")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wvhr6")
+disabled = true
+text = "Options"
+flat = true
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_disabled_color = Color(0.501407, 0.501406, 0.501406, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.783523, 0.783523, 0.783523, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = SubResource("SystemFont_r2n4j")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wvhr6")
+text = "Exit to Desktop"
+flat = true
+
+[connection signal="button_down" from="MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

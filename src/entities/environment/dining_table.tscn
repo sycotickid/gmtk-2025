@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://n1awbq6nkcpn"]
+
+[ext_resource type="Material" uid="uid://2cm10rwaqxej" path="res://assets/materials/palette_1.tres" id="1_rtyel"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_r0vfy"]
+size = Vector3(2.5, 0.1, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jynxa"]
+size = Vector3(0.1, 0.8, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rtyel"]
+size = Vector3(2.5, 0.108073, 4)
+
+[node name="Table" type="StaticBody3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.834399, 0)
+mesh = SubResource("BoxMesh_r0vfy")
+surface_material_override/0 = ExtResource("1_rtyel")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14587, -0.433189, 1.87228)
+mesh = SubResource("BoxMesh_jynxa")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("1_rtyel")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12891, -0.433189, 1.87228)
+mesh = SubResource("BoxMesh_jynxa")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("1_rtyel")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14587, -0.433189, -1.8769)
+mesh = SubResource("BoxMesh_jynxa")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("1_rtyel")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12891, -0.433189, -1.8769)
+mesh = SubResource("BoxMesh_jynxa")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("1_rtyel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.824391, 0)
+shape = SubResource("BoxShape3D_rtyel")

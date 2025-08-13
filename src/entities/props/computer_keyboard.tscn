@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=4 uid="uid://b5vdkql5xme16"]
+
+[ext_resource type="Material" uid="uid://myu673s0300d" path="res://assets/materials/palette_7.tres" id="2_ttya0"]
+[ext_resource type="Material" uid="uid://cc7drh1jwrayc" path="res://assets/materials/keyboard.tres" id="3_06rqa"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_i3bps"]
+points = PackedVector3Array(-0.376725, 0.000244834, -0.143197, -0.376725, 0.0379269, -0.143197, 0.376652, 0.000244834, -0.143197, -0.376725, 0.000244834, 0.143197, -0.376725, 0.0234221, 0.143197, 0.376652, 0.0379306, -0.143197, 0.376652, 0.000244834, 0.143197, 0.376652, 0.0234221, 0.143197)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bug6q"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jx68j"]
+_surfaces = [{
+"aabb": AABB(-0.376725, 0.000244834, -0.143197, 0.753451, 0.0376857, 0.286395),
+"format": 34896613377,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIAAwAFAAEABQACAAEAAwAGAAUABAACAAcABgAEAAcABQAHAAIABgAHAAUA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//91nf//AAD//wAAAAAAAP//AAD//wAA/////wAAAAAAAHSd//8AAAAAAAAAAAAAAAD+/wAAAAAAAAAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1aesh"]
+resource_name = "computer_keyboard_Cube_001"
+_surfaces = [{
+"aabb": AABB(-0.376725, 0.000244834, -0.143197, 0.753451, 0.0376857, 0.286395),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP+f/3//3/8//9//f/+f/z8="),
+"format": 34896613399,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
+"material": SubResource("StandardMaterial3D_bug6q"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("//91nf//VNX//wAAAABU1f//AAD//1TV/////wAAVNX/////AAD//wAAAAAAAP////8AAAAA//8AAP7/AAD//wAA/v8AAFTVAAAAAP//VNUAAAAAAABU1QAAdJ3//1TVAAB0nf///7///wAA////vwAAAAD///+///91nf///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v6qqVFWqqlRVqqpUVaqqVFX/P/+//z//v/8//7//P/+/VFWqqlRVqqpUVaqqVFWqqv9//3//f/9//3//f/9//38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_jx68j")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kbklh"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l35rt"]
+_surfaces = [{
+"aabb": AABB(-0.376725, 0.0234243, -0.143197, 0.753451, 0.0145062, 0.286395),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("/////wAAAAAAAAAA//8AAAAA/v8AAAAA//8AAP//AAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2x5lo"]
+resource_name = "computer_keyboard_Cube_010"
+_surfaces = [{
+"aabb": AABB(-0.376725, 0.0234243, -0.143197, 0.753451, 0.0145062, 0.286395),
+"attribute_data": PackedByteArray("//9suVqA//9agGy5/////w=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kbklh"),
+"primitive": 3,
+"uv_scale": Vector4(2.0056, 1.3806, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("/////wAA770AAAAA///vvQAA/v8AAO+9//8AAP//773///9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_l35rt")
+
+[node name="Keyboard" type="RigidBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_i3bps")
+
+[node name="Computer_Keyboard" type="MeshInstance3D" parent="."]
+mesh = SubResource("ArrayMesh_1aesh")
+skeleton = NodePath("")
+surface_material_override/0 = ExtResource("2_ttya0")
+
+[node name="Computer_Keyboard_Face" type="MeshInstance3D" parent="Computer_Keyboard"]
+mesh = SubResource("ArrayMesh_2x5lo")
+skeleton = NodePath("")
+surface_material_override/0 = ExtResource("3_06rqa")

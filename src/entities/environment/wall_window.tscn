@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://dx3qd1xoaur48"]
+
+[ext_resource type="PackedScene" uid="uid://cgp1snndhyadj" path="res://assets/models/wall_window.glb" id="1_xnm1m"]
+[ext_resource type="Material" uid="uid://dotynutbqy8ht" path="res://assets/materials/palette_6.tres" id="2_1nrhi"]
+[ext_resource type="PackedScene" uid="uid://hejwndgb3hyp" path="res://src/entities/environment/window.tscn" id="3_1nrhi"]
+
+[node name="wall_window" instance=ExtResource("1_xnm1m")]
+
+[node name="Wall_Window" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_1nrhi")
+
+[node name="window" parent="." index="1" instance=ExtResource("3_1nrhi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+
+[node name="window2" parent="." index="2" instance=ExtResource("3_1nrhi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)

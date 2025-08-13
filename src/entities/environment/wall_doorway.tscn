@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://v5skpuof4vh5"]
+
+[ext_resource type="PackedScene" uid="uid://2o05cixu4d56" path="res://assets/models/wall_doorway.glb" id="1_1mn8w"]
+[ext_resource type="Script" uid="uid://cr04pujmat8yu" path="res://src/entities/environment/doorway.gd" id="2_1hnvk"]
+[ext_resource type="PackedScene" uid="uid://bih1vr4rl1wlc" path="res://src/entities/environment/doorway.tscn" id="2_ga4gx"]
+[ext_resource type="Material" uid="uid://dotynutbqy8ht" path="res://assets/materials/palette_6.tres" id="4_ga4gx"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ga4gx"]
+height = 3.0
+radius = 1.5
+
+[node name="wall_doorway" instance=ExtResource("1_1mn8w")]
+script = ExtResource("2_1hnvk")
+
+[node name="Wall_Doorway" parent="." index="0"]
+surface_material_override/0 = ExtResource("4_ga4gx")
+
+[node name="door_frame" parent="." index="1" instance=ExtResource("2_ga4gx")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.11)
+
+[node name="DoorPlayer" type="AudioStreamPlayer3D" parent="." index="2"]
+unique_name_in_owner = true
+volume_db = -10.0
+
+[node name="Area3D" type="Area3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0"]
+shape = SubResource("CylinderShape3D_ga4gx")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_body_exited"]
+
+[editable path="door_frame"]

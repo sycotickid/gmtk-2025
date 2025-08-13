@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://ctgf1vii5rccb"]
+
+[sub_resource type="SystemFont" id="SystemFont_cjtra"]
+font_names = PackedStringArray("Consolas")
+
+[resource]
+default_font = SubResource("SystemFont_cjtra")

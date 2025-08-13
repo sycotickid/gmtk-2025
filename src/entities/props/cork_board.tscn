@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://df28ovck74ag5"]
+
+[ext_resource type="PackedScene" uid="uid://bara3maqrikld" path="res://assets/models/cork_board.glb" id="1_32od5"]
+[ext_resource type="Material" uid="uid://gih5wxa62xfy" path="res://assets/materials/metal.tres" id="2_i153d"]
+[ext_resource type="Material" uid="uid://2cm10rwaqxej" path="res://assets/materials/palette_1.tres" id="3_32od5"]
+
+[node name="cork_board" instance=ExtResource("1_32od5")]
+
+[node name="Bulletin_Board" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_i153d")
+
+[node name="Bulletin_Board_001" parent="." index="1"]
+surface_material_override/0 = ExtResource("3_32od5")

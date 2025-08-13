@@ -1,0 +1,236 @@
+[gd_scene load_steps=31 format=3 uid="uid://b1g5kjuo7yb24"]
+
+[ext_resource type="Script" uid="uid://de5qsx2ujtjna" path="res://src/scenes/main_menu.gd" id="1_2p8af"]
+[ext_resource type="AudioStream" uid="uid://clvo63jt1usj" path="res://assets/sfx/ui/menu_ambience.ogg" id="2_k6ncl"]
+[ext_resource type="Material" uid="uid://dpc0ngwbqftwx" path="res://assets/materials/floor.tres" id="2_klrpn"]
+[ext_resource type="Material" uid="uid://ctn010kthnosg" path="res://assets/materials/ceiling.tres" id="3_1ipax"]
+[ext_resource type="PackedScene" uid="uid://brpahrdinjiqm" path="res://src/entities/environment/wall.tscn" id="5_ubq7q"]
+[ext_resource type="PackedScene" uid="uid://dx3qd1xoaur48" path="res://src/entities/environment/wall_window.tscn" id="6_6wcb6"]
+[ext_resource type="PackedScene" uid="uid://v5skpuof4vh5" path="res://src/entities/environment/wall_doorway.tscn" id="7_2p8af"]
+[ext_resource type="PackedScene" uid="uid://d4jt227jiclj6" path="res://src/entities/environment/cubicle_corner_l.tscn" id="8_n5k5b"]
+[ext_resource type="PackedScene" uid="uid://b5vdkql5xme16" path="res://src/entities/props/computer_keyboard.tscn" id="9_n5k5b"]
+[ext_resource type="PackedScene" uid="uid://bdp1yfl2m0jac" path="res://src/entities/environment/cubicle_side_l.tscn" id="9_ubq7q"]
+[ext_resource type="PackedScene" uid="uid://bgf5n67sqcfad" path="res://src/entities/props/office_chair.tscn" id="11_2p8af"]
+[ext_resource type="PackedScene" uid="uid://yshj3fy2av22" path="res://src/entities/props/computer_monitor.tscn" id="12_6wcb6"]
+[ext_resource type="PackedScene" uid="uid://dxu4051iv2hjd" path="res://src/entities/props/trash_can.tscn" id="12_v8qaq"]
+[ext_resource type="Texture2D" uid="uid://d3cefk281hcrv" path="res://assets/materials/textures/credit_flyers.png" id="13_k6ncl"]
+[ext_resource type="PackedScene" uid="uid://kp7cn16k5bn4" path="res://assets/models/mouse.glb" id="14_3w30y"]
+[ext_resource type="Material" uid="uid://birua6tsmammj" path="res://assets/materials/palette_2.tres" id="15_k6ncl"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3w30y"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6ncl"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6wcb6"]
+sky_top_color = Color(0.643137, 0.552941, 0.415686, 1)
+sky_horizon_color = Color(0.901961, 0.807843, 0.67451, 1)
+ground_bottom_color = Color(0.160784, 0.141176, 0.0941176, 1)
+ground_horizon_color = Color(0.803922, 0.729412, 0.580392, 1)
+
+[sub_resource type="Sky" id="Sky_6wcb6"]
+sky_material = SubResource("ProceduralSkyMaterial_6wcb6")
+
+[sub_resource type="Environment" id="Environment_3w30y"]
+background_mode = 2
+sky = SubResource("Sky_6wcb6")
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.0
+tonemap_mode = 2
+ssao_radius = 4.0
+ssao_power = 3.0
+glow_enabled = true
+volumetric_fog_density = 0.025
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_k6ncl"]
+size = Vector2(10, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xmjry"]
+size = Vector3(10, 0.25, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6wcb6"]
+size = Vector2(0.15, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2p8af"]
+resource_local_to_scene = true
+transparency = 4
+albedo_color = Color(0, 0, 0, 0.796078)
+emission_enabled = true
+emission = Color(0.45098, 0.396078, 0.290196, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="SystemFont" id="SystemFont_2p8af"]
+font_names = PackedStringArray("Consolas")
+subpixel_positioning = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8qaq"]
+size = Vector3(0.15, 0.05, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v8qaq"]
+resource_local_to_scene = true
+transparency = 4
+albedo_color = Color(0, 0, 0, 0.796078)
+emission_enabled = true
+emission = Color(0.45098, 0.396078, 0.290196, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xmjry"]
+size = Vector2(0.7, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmoou"]
+transparency = 1
+albedo_texture = ExtResource("13_k6ncl")
+emission_enabled = true
+emission_energy_multiplier = 0.4
+emission_texture = ExtResource("13_k6ncl")
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_2p8af")
+
+[node name="MusicAudioPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_k6ncl")
+volume_db = -5.0
+autoplay = true
+
+[node name="UIAudioPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="MainMenuCamera" type="Camera3D" parent="."]
+transform = Transform3D(-0.328867, -0.0527165, 0.942904, 0, 0.998441, 0.0558215, -0.944376, 0.0183578, -0.328354, -2.17079, 1.28766, 2.01411)
+
+[node name="FadeOut" type="MeshInstance3D" parent="MainMenuCamera"]
+transform = Transform3D(1, 0, 0, 0, -0.0138226, -0.999904, 0, 0.999904, -0.0138226, 9.31323e-10, -0.0107009, -0.0832687)
+mesh = SubResource("PlaneMesh_3w30y")
+surface_material_override/0 = SubResource("StandardMaterial3D_k6ncl")
+
+[node name="Level" type="Node" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Level"]
+environment = SubResource("Environment_3w30y")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Level"]
+transform = Transform3D(-0.919151, 0.206909, -0.335187, 0.0829856, 0.933549, 0.34871, 0.385065, 0.292702, -0.875243, -0.0429439, 0.388596, 0.0743803)
+light_color = Color(0.643137, 0.552941, 0.415686, 1)
+light_volumetric_fog_energy = 2.5
+shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.283038, 3.32063, 1.66121)
+omni_attenuation = 2.0
+
+[node name="OmniLight3D2" type="SpotLight3D" parent="Level"]
+transform = Transform3D(0.707193, 0, -0.70702, 0, 1, 0, 0.70702, 0, 0.707193, -2.66612, 1.31184, 2.47382)
+light_color = Color(0.45098, 0.396078, 0.290196, 1)
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+spot_attenuation = 2.0
+spot_angle = 85.0
+spot_angle_attenuation = 5.0
+
+[node name="Office" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Office"]
+mesh = SubResource("PlaneMesh_k6ncl")
+skeleton = NodePath("")
+surface_material_override/0 = ExtResource("2_klrpn")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+mesh = SubResource("BoxMesh_xmjry")
+skeleton = NodePath("")
+surface_material_override/0 = ExtResource("3_1ipax")
+
+[node name="Walls" type="Node3D" parent="Office"]
+
+[node name="wall3" parent="Office/Walls" instance=ExtResource("5_ubq7q")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.18557e-07, 0, 5)
+
+[node name="wall4" parent="Office/Walls" instance=ExtResource("5_ubq7q")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.18557e-07, 0, -5)
+
+[node name="wall_window" parent="Office/Walls" instance=ExtResource("6_6wcb6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+
+[node name="wall_doorway" parent="Office/Walls" instance=ExtResource("7_2p8af")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="cubicle_corner_2" parent="Office" instance=ExtResource("8_n5k5b")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -1.88882, 0, 1.83765)
+
+[node name="CubicleSideL" parent="Office" instance=ExtResource("9_ubq7q")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.90447, -2.38419e-07, -0.600137)
+
+[node name="office_chair" parent="Office" instance=ExtResource("11_2p8af")]
+transform = Transform3D(0.608457, 0, -0.793587, 0, 1, 0, 0.793587, 0, 0.608457, -2.11993, 0, 2.03665)
+
+[node name="TrashCan" parent="Office" instance=ExtResource("12_v8qaq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07408, 0, 2.49237)
+
+[node name="Keyboard" parent="." instance=ExtResource("9_n5k5b")]
+transform = Transform3D(-0.699713, 0, 0.714424, 0, 1, 0, -0.714424, 0, -0.699713, -2.50399, 0.840453, 2.34447)
+
+[node name="ComputerMonitor" parent="." instance=ExtResource("12_6wcb6")]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, -2.83904, 0.841466, 2.65557)
+
+[node name="PlayButton" type="MeshInstance3D" parent="ComputerMonitor"]
+transform = Transform3D(1, 0, 0, 0, 0.0234377, -0.999725, 0, 0.999725, 0.0234377, 2.38419e-07, 0.380171, 0.329479)
+mesh = SubResource("PlaneMesh_6wcb6")
+surface_material_override/0 = SubResource("StandardMaterial3D_2p8af")
+
+[node name="Label3D" type="Label3D" parent="ComputerMonitor/PlayButton"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.5574e-08, 0, 0.0165067, -7.81379e-10)
+outline_modulate = Color(0, 0, 0, 0)
+text = "PLAY"
+font = SubResource("SystemFont_2p8af")
+font_size = 10
+outline_size = 0
+uppercase = true
+
+[node name="PlayBody" type="StaticBody3D" parent="ComputerMonitor/PlayButton"]
+transform = Transform3D(1, 0, 0, 0, 0.0234377, 0.999725, 0, -0.999725, 0.0234377, 0, 0, 0)
+
+[node name="PlayCollision" type="CollisionShape3D" parent="ComputerMonitor/PlayButton/PlayBody"]
+shape = SubResource("BoxShape3D_v8qaq")
+
+[node name="ExitButton" type="MeshInstance3D" parent="ComputerMonitor"]
+transform = Transform3D(1, 0, 0, 0, 0.0234377, -0.999725, 0, 0.999725, 0.0234377, 0, 0.314505, 0.331018)
+mesh = SubResource("PlaneMesh_6wcb6")
+surface_material_override/0 = SubResource("StandardMaterial3D_v8qaq")
+
+[node name="Label3D" type="Label3D" parent="ComputerMonitor/ExitButton"]
+transform = Transform3D(1, 0, 0, 0, -4.47035e-08, 1, 0, -1, -4.65661e-08, 0, 0.0158876, -7.39823e-10)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Exit"
+font = SubResource("SystemFont_2p8af")
+font_size = 10
+outline_size = 0
+uppercase = true
+
+[node name="ExitBody" type="StaticBody3D" parent="ComputerMonitor/ExitButton"]
+
+[node name="ExitCollision" type="CollisionShape3D" parent="ComputerMonitor/ExitButton/ExitBody"]
+shape = SubResource("BoxShape3D_v8qaq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 1, -4.37114e-08, 0, -4.37114e-08, -1, -1, -4.37114e-08, 1.91069e-15, -3.13255, 1.1093, 1.82832)
+mesh = SubResource("PlaneMesh_xmjry")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_hmoou")
+
+[node name="mouse" parent="." instance=ExtResource("14_3w30y")]
+transform = Transform3D(-0.97622, 0, 0.21678, 0, 1, 0, -0.21678, 0, -0.97622, -2.90422, 0.840821, 1.80772)
+
+[node name="Mouse" parent="mouse" index="0"]
+surface_material_override/0 = ExtResource("15_k6ncl")
+
+[connection signal="input_event" from="ComputerMonitor/PlayButton/PlayBody" to="." method="_on_play_pressed"]
+[connection signal="mouse_entered" from="ComputerMonitor/PlayButton/PlayBody" to="." method="_on_play_hovered"]
+[connection signal="mouse_exited" from="ComputerMonitor/PlayButton/PlayBody" to="." method="_on_play_blur"]
+[connection signal="input_event" from="ComputerMonitor/ExitButton/ExitBody" to="." method="_on_exit_pressed"]
+[connection signal="mouse_entered" from="ComputerMonitor/ExitButton/ExitBody" to="." method="_on_exit_hovered"]
+[connection signal="mouse_exited" from="ComputerMonitor/ExitButton/ExitBody" to="." method="_on_exit_blur"]
+
+[editable path="mouse"]

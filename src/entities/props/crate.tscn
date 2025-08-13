@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://du7qgamq00we3"]
+
+[ext_resource type="Material" uid="uid://2cm10rwaqxej" path="res://assets/materials/palette_1.tres" id="1_0ckr8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fsf3b"]
+size = Vector3(1.5, 1.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sdvpi"]
+size = Vector3(1.5, 1.5, 1.5)
+
+[node name="Crate" type="StaticBody3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_fsf3b")
+surface_material_override/0 = ExtResource("1_0ckr8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_sdvpi")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://brpahrdinjiqm"]
+
+[ext_resource type="PackedScene" uid="uid://dk4ni2ncve82q" path="res://assets/models/wall.glb" id="1_pix77"]
+[ext_resource type="Material" uid="uid://dotynutbqy8ht" path="res://assets/materials/palette_6.tres" id="2_jxvc7"]
+
+[node name="wall" instance=ExtResource("1_pix77")]
+
+[node name="Wall" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_jxvc7")

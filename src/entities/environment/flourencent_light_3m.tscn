@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://dg0idv1rvhvhd"]
+
+[ext_resource type="PackedScene" uid="uid://b1ikphp7sotku" path="res://assets/models/flourencent_light_3m.glb" id="1_q76yj"]
+[ext_resource type="Material" uid="uid://tx4m7kqqqdv1" path="res://assets/materials/light.tres" id="2_0358o"]
+[ext_resource type="Script" uid="uid://c7ekobul4a745" path="res://src/entities/environment/ceiling_light.gd" id="2_u1051"]
+[ext_resource type="Material" uid="uid://cyboti2bjsc01" path="res://assets/materials/palette_0.tres" id="3_vf1w4"]
+[ext_resource type="AudioStream" uid="uid://cv78nhw8b2l2k" path="res://assets/sfx/environment/flourencent_hum.mp3" id="5_uqa6g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u1051"]
+size = Vector3(1, 0.248169, 5.00037)
+
+[node name="flourencent_light_3m" instance=ExtResource("1_q76yj")]
+script = ExtResource("2_u1051")
+
+[node name="Light_3" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_0358o")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Light_3" index="0"]
+unique_name_in_owner = true
+transform = Transform3D(0, -1, -4.37114e-08, -4.37114e-08, -4.37114e-08, 1, -1, 0, -4.37114e-08, 5.0294e-08, -4.65059, 9.62555e-09)
+light_color = Color(0.981433, 0.962256, 0.935527, 1)
+light_volumetric_fog_energy = 0.0
+light_size = 3.0
+shadow_enabled = true
+shadow_bias = 0.2
+shadow_normal_bias = 3.0
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="Light_cable" parent="." index="1"]
+surface_material_override/0 = ExtResource("3_vf1w4")
+
+[node name="CollisionShape3D" parent="Light_cable/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.40813, -0.000305176)
+shape = SubResource("BoxShape3D_u1051")
+
+[node name="AudioPlayer" type="AudioStreamPlayer3D" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.45364, 0)
+stream = ExtResource("5_uqa6g")
+volume_db = -15.0
+unit_size = 5.0

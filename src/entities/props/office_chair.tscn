@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://bgf5n67sqcfad"]
+
+[ext_resource type="PackedScene" uid="uid://3qilcu1qf36l" path="res://assets/models/office_chair.glb" id="1_yk8sd"]
+[ext_resource type="Material" uid="uid://cyboti2bjsc01" path="res://assets/materials/palette_0.tres" id="2_jom41"]
+[ext_resource type="Material" uid="uid://gih5wxa62xfy" path="res://assets/materials/metal.tres" id="3_bbe8u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yk8sd"]
+size = Vector3(0.625, 0.620972, 0.526581)
+
+[node name="office_chair" instance=ExtResource("1_yk8sd")]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.263337, 0.0703583)
+shape = SubResource("BoxShape3D_yk8sd")
+
+[node name="Fabric_plastic_part_001" parent="." index="1"]
+surface_material_override/0 = ExtResource("2_jom41")
+
+[node name="Metal_part" parent="." index="2"]
+surface_material_override/0 = ExtResource("3_bbe8u")

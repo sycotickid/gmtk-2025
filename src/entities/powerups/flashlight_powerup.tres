@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://8d2do51gribn"]
+
+[ext_resource type="Texture2D" uid="uid://c3ulfqqh683nm" path="res://assets/materials/textures/flashlight.png" id="1_fyetj"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_fyetj")
+emission_enabled = true
+emission_texture = ExtResource("1_fyetj")
+billboard_mode = 2
